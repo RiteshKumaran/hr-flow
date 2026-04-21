@@ -1,0 +1,94 @@
+{
+  "name": "Employee Onboarding",
+  "nodes": [
+    {
+      "id": "node-start",
+      "type": "start",
+      "position": { "x": 320, "y": 60 },
+      "data": {
+        "kind": "start",
+        "label": "Onboarding Start",
+        "metadata": [
+          { "id": "m1", "key": "department", "value": "Engineering" },
+          { "id": "m2", "key": "location",   "value": "Bangalore" }
+        ],
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-task-collect",
+      "type": "task",
+      "position": { "x": 260, "y": 200 },
+      "data": {
+        "kind": "task",
+        "label": "Collect Documents",
+        "description": "Gather ID proof, offer letter, education certificates, and previous employment records.",
+        "assignee": "HR Coordinator",
+        "dueDate": "2025-05-05",
+        "customFields": [],
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-approval-mgr",
+      "type": "approval",
+      "position": { "x": 260, "y": 360 },
+      "data": {
+        "kind": "approval",
+        "label": "Manager Approval",
+        "approverRole": "Manager",
+        "autoApproveThreshold": 0,
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-automated-email",
+      "type": "automated",
+      "position": { "x": 260, "y": 520 },
+      "data": {
+        "kind": "automated",
+        "label": "Send Welcome Email",
+        "actionId": "send_email",
+        "actionParams": {
+          "to": "newhire@example.com",
+          "subject": "Welcome to the team!",
+          "body": "Hi there, we are thrilled to have you on board. Please find the onboarding details attached."
+        },
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-task-setup",
+      "type": "task",
+      "position": { "x": 260, "y": 680 },
+      "data": {
+        "kind": "task",
+        "label": "IT Setup & Access",
+        "description": "Provision laptop, email account, and access to required tools (Jira, Slack, GitHub).",
+        "assignee": "IT Support",
+        "dueDate": "2025-05-07",
+        "customFields": [],
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-end",
+      "type": "end",
+      "position": { "x": 320, "y": 840 },
+      "data": {
+        "kind": "end",
+        "label": "Onboarding Complete",
+        "completionMessage": "New hire successfully onboarded. All systems configured and documents verified.",
+        "showSummary": true,
+        "hasError": false
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "node-start",          "target": "node-task-collect",   "type": "smoothstep", "animated": true },
+    { "id": "e2", "source": "node-task-collect",    "target": "node-approval-mgr",   "type": "smoothstep", "animated": true },
+    { "id": "e3", "source": "node-approval-mgr",    "target": "node-automated-email","type": "smoothstep", "animated": true },
+    { "id": "e4", "source": "node-automated-email", "target": "node-task-setup",     "type": "smoothstep", "animated": true },
+    { "id": "e5", "source": "node-task-setup",      "target": "node-end",            "type": "smoothstep", "animated": true }
+  ]
+}

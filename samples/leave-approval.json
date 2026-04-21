@@ -1,0 +1,107 @@
+{
+  "name": "Leave Approval",
+  "nodes": [
+    {
+      "id": "node-start",
+      "type": "start",
+      "position": { "x": 320, "y": 60 },
+      "data": {
+        "kind": "start",
+        "label": "Leave Request",
+        "metadata": [
+          { "id": "m1", "key": "type",   "value": "Annual Leave" },
+          { "id": "m2", "key": "days",   "value": "5" }
+        ],
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-task-submit",
+      "type": "task",
+      "position": { "x": 260, "y": 200 },
+      "data": {
+        "kind": "task",
+        "label": "Submit Leave Form",
+        "description": "Employee fills in leave request form with dates, reason, and alternate contact.",
+        "assignee": "Employee",
+        "dueDate": "",
+        "customFields": [],
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-approval-mgr",
+      "type": "approval",
+      "position": { "x": 260, "y": 360 },
+      "data": {
+        "kind": "approval",
+        "label": "Manager Review",
+        "approverRole": "Manager",
+        "autoApproveThreshold": 75,
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-approval-hrbp",
+      "type": "approval",
+      "position": { "x": 260, "y": 500 },
+      "data": {
+        "kind": "approval",
+        "label": "HRBP Verification",
+        "approverRole": "HRBP",
+        "autoApproveThreshold": 0,
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-automated-notify",
+      "type": "automated",
+      "position": { "x": 260, "y": 640 },
+      "data": {
+        "kind": "automated",
+        "label": "Update HRMS & Notify",
+        "actionId": "update_hrms",
+        "actionParams": {
+          "recordType": "leave",
+          "status": "approved"
+        },
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-automated-slack",
+      "type": "automated",
+      "position": { "x": 260, "y": 780 },
+      "data": {
+        "kind": "automated",
+        "label": "Notify Team on Slack",
+        "actionId": "notify_slack",
+        "actionParams": {
+          "channel": "#team-leaves",
+          "message": "{{employee}} will be on leave from {{start_date}} to {{end_date}}."
+        },
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-end",
+      "type": "end",
+      "position": { "x": 320, "y": 920 },
+      "data": {
+        "kind": "end",
+        "label": "Leave Approved",
+        "completionMessage": "Leave request has been approved and all stakeholders notified.",
+        "showSummary": false,
+        "hasError": false
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "node-start",           "target": "node-task-submit",     "type": "smoothstep", "animated": true },
+    { "id": "e2", "source": "node-task-submit",      "target": "node-approval-mgr",    "type": "smoothstep", "animated": true },
+    { "id": "e3", "source": "node-approval-mgr",     "target": "node-approval-hrbp",   "type": "smoothstep", "animated": true },
+    { "id": "e4", "source": "node-approval-hrbp",    "target": "node-automated-notify","type": "smoothstep", "animated": true },
+    { "id": "e5", "source": "node-automated-notify", "target": "node-automated-slack", "type": "smoothstep", "animated": true },
+    { "id": "e6", "source": "node-automated-slack",  "target": "node-end",             "type": "smoothstep", "animated": true }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "name": "Document Verification",
+  "nodes": [
+    {
+      "id": "node-start",
+      "type": "start",
+      "position": { "x": 320, "y": 60 },
+      "data": {
+        "kind": "start",
+        "label": "Document Submission",
+        "metadata": [
+          { "id": "m1", "key": "documentType", "value": "Background Check" },
+          { "id": "m2", "key": "priority",     "value": "high" }
+        ],
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-automated-scan",
+      "type": "automated",
+      "position": { "x": 260, "y": 200 },
+      "data": {
+        "kind": "automated",
+        "label": "Auto-Scan & Extract",
+        "actionId": "generate_doc",
+        "actionParams": {
+          "template": "background-check-report",
+          "outputFormat": "pdf"
+        },
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-task-review",
+      "type": "task",
+      "position": { "x": 260, "y": 360 },
+      "data": {
+        "kind": "task",
+        "label": "Manual Review",
+        "description": "HR officer manually reviews scanned documents for authenticity and completeness.",
+        "assignee": "HR Officer",
+        "dueDate": "2025-05-10",
+        "customFields": [
+          { "id": "cf1", "key": "checklistItem", "value": "ID Verified" }
+        ],
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-approval-director",
+      "type": "approval",
+      "position": { "x": 260, "y": 520 },
+      "data": {
+        "kind": "approval",
+        "label": "Director Sign-off",
+        "approverRole": "Director",
+        "autoApproveThreshold": 90,
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-automated-ticket",
+      "type": "automated",
+      "position": { "x": 260, "y": 660 },
+      "data": {
+        "kind": "automated",
+        "label": "Create Compliance Ticket",
+        "actionId": "create_ticket",
+        "actionParams": {
+          "project": "HR-COMPLIANCE",
+          "title": "Background check complete for {{employee}}",
+          "priority": "high"
+        },
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-automated-email",
+      "type": "automated",
+      "position": { "x": 260, "y": 800 },
+      "data": {
+        "kind": "automated",
+        "label": "Send Clearance Email",
+        "actionId": "send_email",
+        "actionParams": {
+          "to": "employee@example.com",
+          "subject": "Background Verification Cleared",
+          "body": "Congratulations! Your background verification has been successfully completed."
+        },
+        "hasError": false
+      }
+    },
+    {
+      "id": "node-end",
+      "type": "end",
+      "position": { "x": 320, "y": 940 },
+      "data": {
+        "kind": "end",
+        "label": "Verification Complete",
+        "completionMessage": "All documents verified and compliance ticket filed.",
+        "showSummary": true,
+        "hasError": false
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "node-start",             "target": "node-automated-scan",    "type": "smoothstep", "animated": true },
+    { "id": "e2", "source": "node-automated-scan",     "target": "node-task-review",       "type": "smoothstep", "animated": true },
+    { "id": "e3", "source": "node-task-review",        "target": "node-approval-director", "type": "smoothstep", "animated": true },
+    { "id": "e4", "source": "node-approval-director",  "target": "node-automated-ticket",  "type": "smoothstep", "animated": true },
+    { "id": "e5", "source": "node-automated-ticket",   "target": "node-automated-email",   "type": "smoothstep", "animated": true },
+    { "id": "e6", "source": "node-automated-email",    "target": "node-end",               "type": "smoothstep", "animated": true }
+  ]
+}
